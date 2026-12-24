@@ -56,3 +56,36 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+## Dokumentasi Rekayasa Perangkat Lunak (RPL)
+
+### 1. Metode Pengembangan Agile (Scrum - 1 Bulan)
+* **Product Owner:** Menentukan prioritas fitur & validasi hasil akhir.
+* **Scrum Master:** Memfasilitasi koordinasi tim & memantau progres.
+* **Backend Developer:** Mengelola database, Model, Service, Controller, dan Middleware.
+* **Frontend Developer:** Merancang UI dengan Blade & Tailwind CSS.
+* **QA / Tester:** Menguji fungsionalitas dan keamanan hak akses.
+
+| Minggu | Aktivitas | Deliverable |
+| :--- | :--- | :--- |
+| Minggu 1 | Sprint Planning & Setup | Autentikasi, manajemen pegawai, middleware keamanan |
+| Minggu 2 | Core Feature Development | Modul barang, stok masuk, kasir, `StockService`, `CheckoutService` |
+| Minggu 3 | Reporting & Enhancement | Tutup kas, laporan PDF/Excel, chatbot, dashboard |
+| Minggu 4 | Testing & Sprint Review | Pengujian, perbaikan bug, dokumentasi akhir |
+
+### 2. Reuse Software
+* **CBSE:** Komponen antarmuka Blade di `resources/views/components/` serta paket Composer/NPM.
+* **DSE:** Arsitektur domain spesifik POS/Toko Bahan Kue (`config/jatijajar.php`, `StockIn`, `CashClosing`).
+* **SOA:** Pemisahan logika bisnis ke *Service Layer* (`app/Services/`).
+
+### 3. Arsitektur MVC (Laravel)
+* **Model:** `app/Models/` (Eloquent ORM)
+* **View:** `resources/views/` (Blade Template)
+* **Controller:** `app/Http/Controllers/`
+
+### 4. Cross-Cutting Concerns (AOP)
+* `app/Http/Middleware/EnsureActiveUser.php` (Keamanan status akun)
+* `app/Http/Middleware/EnsureRole.php` (Otorisasi hak akses)
+* `app/Http/Middleware/LogUserActivity.php` (Activity Logging otomatis)
