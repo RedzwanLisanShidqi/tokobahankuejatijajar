@@ -1,91 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplikasi Toko Bahan Kue Jati Jajar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Sistem Informasi Inventori dan Point of Sale (POS) berbasis web untuk operasional **Toko Bahan Kue Jati Jajar**. Proyek ini dikembangkan menggunakan framework **Laravel** pada branch **`rpl`** untuk memenuhi dokumentasi dan implementasi Rekayasa Perangkat Lunak (RPL).
 
 ---
 
-## Dokumentasi Rekayasa Perangkat Lunak (RPL)
+## Daftar Isi
+1. [Metode Pengembangan Agile (Scrum - 1 Bulan)](#1-metode-pengembangan-agile-scrum---1-bulan)
+2. [Reuse Software (CBSE, DSE, dan SOA)](#2-reuse-software-cbse-dse-dan-soa)
+3. [Arsitektur Framework MVC (Laravel)](#3-arsitektur-framework-mvc-laravel)
+4. [Cross-Cutting Concerns (AOP)](#4-cross-cutting-concerns-aop)
+5. [Cara Menjalankan Proyek](#5-cara-menjalankan-proyek)
 
-### 1. Metode Pengembangan Agile (Scrum - 1 Bulan)
-* **Product Owner:** Menentukan prioritas fitur & validasi hasil akhir.
-* **Scrum Master:** Memfasilitasi koordinasi tim & memantau progres.
-* **Backend Developer:** Mengelola database, Model, Service, Controller, dan Middleware.
-* **Frontend Developer:** Merancang UI dengan Blade & Tailwind CSS.
-* **QA / Tester:** Menguji fungsionalitas dan keamanan hak akses.
+---
 
-| Minggu | Aktivitas | Deliverable |
+## 1. Metode Pengembangan Agile (Scrum - 1 Bulan)
+
+Pengembangan aplikasi ini menerapkan metode **Agile (Scrum)** dalam siklus **4 minggu (1 bulan)** agar setiap fitur dapat dibangun, diuji, dan dievaluasi secara bertahap.
+
+### Pembagian Peran (*Assigned Roles*)
+| Peran | Tanggung Jawab Utama |
+| :--- | :--- |
+| **Product Owner (PO)** | Menentukan prioritas fitur utama (inventori, kasir, tutup kas, laporan), menyusun *Product Backlog*, dan memvalidasi hasil akhir aplikasi. |
+| **Scrum Master** | Memfasilitasi koordinasi tim (*Daily Stand-up*, *Sprint Planning*, *Sprint Review*), memantau progres di GitHub, dan membantu mengatasi hambatan teknis. |
+| **Backend Developer** | Merancang database (`tokobahankuejatijajar.sql`), mengelola *Model*, *Controller*, *Service Layer*, *Middleware* keamanan, serta implementasi AOP. |
+| **Frontend / UI Developer** | Membangun antarmuka pengguna responsif menggunakan **Blade Template** dan **Tailwind CSS** (`resources/views/`). |
+| **QA / Tester** | Melakukan pengujian fungsional (alur kasir, stok otomatis, export PDF/Excel, hak akses) dan memastikan log aktivitas AOP berjalan dengan baik. |
+
+### Aktivitas Proyek Selama 1 Bulan (4 Minggu)
+| Minggu | Fase & Aktivitas | Output / *Deliverable* |
 | :--- | :--- | :--- |
-| Minggu 1 | Sprint Planning & Setup | Autentikasi, manajemen pegawai, middleware keamanan |
-| Minggu 2 | Core Feature Development | Modul barang, stok masuk, kasir, `StockService`, `CheckoutService` |
-| Minggu 3 | Reporting & Enhancement | Tutup kas, laporan PDF/Excel, chatbot, dashboard |
-| Minggu 4 | Testing & Sprint Review | Pengujian, perbaikan bug, dokumentasi akhir |
+| **Minggu 1** | **Sprint Planning & Setup Pondasi**<br>Analisis kebutuhan, desain skema database, instalasi Laravel & Tailwind CSS, konfigurasi repository GitHub, serta pengembangan sistem autentikasi. | `LoginController`, `EmployeeController`, middleware `EnsureActiveUser` & `EnsureRole`, dan struktur awal database. |
+| **Minggu 2** | **Core Feature Development (Inventori & Kasir)**<br>Implementasi modul master barang, barang masuk, transaksi kasir, beserta *Daily Scrum* rutin untuk sinkronisasi progres. | `ProductController`, `StockInController`, `KasirController`, `StockService`, dan `CheckoutService`. |
+| **Minggu 3** | **Reporting, Cash Closing & Enhancement**<br>Pengembangan fitur tutup kas harian, riwayat transaksi, export laporan PDF/Excel, dashboard Pemilik/Pegawai, dan fitur chatbot. | `CashClosingController`, `TransactionController`, `ReportController`, `SalesReportExport`, `ChatbotController`, dan `DashboardController`. |
+| **Minggu 4** | **Testing, AOP Integration & Sprint Review**<br>Penambahan *Cross-Cutting Concerns* (Activity Logging), pengujian fungsional (*Unit/Feature Testing*), perbaikan *bug*, serta penyusunan dokumentasi akhir di branch `rpl`. | `LogUserActivity` middleware, aplikasi siap digunakan, dan dokumentasi `README.md` lengkap. |
 
-### 2. Reuse Software
-* **CBSE:** Komponen antarmuka Blade di `resources/views/components/` serta paket Composer/NPM.
-* **DSE:** Arsitektur domain spesifik POS/Toko Bahan Kue (`config/jatijajar.php`, `StockIn`, `CashClosing`).
-* **SOA:** Pemisahan logika bisnis ke *Service Layer* (`app/Services/`).
+---
 
-### 3. Arsitektur MVC (Laravel)
-* **Model:** `app/Models/` (Eloquent ORM)
-* **View:** `resources/views/` (Blade Template)
-* **Controller:** `app/Http/Controllers/`
+## 2. Reuse Software (CBSE, DSE, dan SOA)
 
-### 4. Cross-Cutting Concerns (AOP)
-* `app/Http/Middleware/EnsureActiveUser.php` (Keamanan status akun)
-* `app/Http/Middleware/EnsureRole.php` (Otorisasi hak akses)
-* `app/Http/Middleware/LogUserActivity.php` (Activity Logging otomatis)
+Aplikasi ini menerapkan konsep penggunaan ulang perangkat lunak (*Software Reuse*) melalui tiga pendekatan:
+
+### A. CBSE (*Component-Based Software Engineering*)
+Membangun sistem dengan merakit komponen antarmuka dan paket pihak ketiga yang dapat dipakai ulang:
+* **Blade UI Components (`resources/views/components/`):** Komponen `header.blade.php`, `sidebar.blade.php`, dan `chatbot.blade.php` dipanggil ulang di berbagai halaman melalui layout utama `Layouts/app.blade.php`.
+* **Composer & NPM Packages:** Memanfaatkan *library* eksternal di `composer.json` dan `package.json`, seperti paket export laporan Excel (`app/Exports/SalesReportExport.php`), Tailwind CSS, dan Vite.
+
+### B. DSE (*Domain-Specific Engineering*)
+Perancangan aplikasi disesuaikan dengan domain spesifik **Retail / POS Toko Bahan Kue**, sehingga pola struktur datanya dapat dipakai ulang pada sistem toko ritel serupa:
+* Konfigurasi khusus domain: `config/jatijajar.php`
+* Modul standar operasional toko: `StockIn` (barang masuk), `StockMovement` (pergerakan stok), `CashClosing` (tutup kas), dan `Supplier`.
+
+### C. SOA (*Service-Oriented Architecture*)
+Logika bisnis dipisahkan ke dalam *Service Layer* di folder `app/Services/` agar tidak menumpuk di Controller dan dapat digunakan ulang oleh berbagai bagian sistem:
+* `CheckoutService.php` — layanan pemrosesan transaksi kasir.
+* `StockService.php` — layanan pengelolaan penambahan dan pengurangan stok.
+* `CashClosingService.php` — layanan perhitungan dan penutupan kas harian.
+* `ReportService.php` — layanan pengolahan data laporan penjualan.
+* `ChatbotService.php` — layanan pemrosesan pesan chatbot.
+
+---
+
+## 3. Arsitektur Framework MVC (Laravel)
+
+Proyek ini dibangun menggunakan **Laravel** dengan pemisahan tanggung jawab berdasarkan pola **Model–View–Controller (MVC)**:
+
+* **Model (`app/Models/`):** Mengelola interaksi dan relasi data ke database menggunakan Eloquent ORM (`Product`, `Category`, `Unit`, `Supplier`, `Transaction`, `TransactionItem`, `StockIn`, `StockMovement`, `CashClosing`, `CashClosingDetail`, `User`, `ChatMessage`).
+* **View (`resources/views/`):** Menampilkan antarmuka pengguna menggunakan *templating engine* **Blade** yang dibagi ke dalam `Layouts/`, `components/`, dan `pages/` (`auth`, `dashboard`, `barang`, `barang-masuk`, `kasir`, `riwayat`, `tutup-kas`, `laporan`, `akun-pegawai`).
+* **Controller (`app/Http/Controllers/`):** Menghubungkan *Model/Service* dengan *View*, memvalidasi request dari `routes/web.php`, dan mengembalikan respons (`Auth/LoginController`, `DashboardController`, `EmployeeController`, `ProductController`, `StockInController`, `KasirController`, `TransactionController`, `CashClosingController`, `ReportController`, `ChatbotController`).
+
+---
+
+## 4. Cross-Cutting Concerns (AOP)
+
+Proyek ini menerapkan konsep **Aspect-Oriented Programming (AOP)** atau *Cross-Cutting Concerns* melalui **Laravel Middleware** dan fitur global framework sehingga fungsi lintas-modul tidak perlu ditulis berulang di setiap Controller:
+
+1. **Activity Logging (`app/Http/Middleware/LogUserActivity.php`) — *Implementasi Baru di Branch `rpl`***
+   * Didaftarkan secara global pada grup `web` di `bootstrap/app.php`.
+   * Otomatis mencatat setiap aktivitas perubahan data oleh pengguna yang sedang login (`POST`, `PUT`, `PATCH`, `DELETE`) ke dalam `storage/logs/laravel.log` dengan penanda `AOP_USER_ACTIVITY`.
+   * Informasi yang dicatat: `user_id`, `name`, `role`, `method`, `url`, `ip`, dan `status` HTTP.
+2. **Keamanan & Otorisasi Akun (`app/Http/Middleware/`)**
+   * `EnsureActiveUser.php` — memastikan hanya akun dengan status aktif yang dapat mengakses sistem.
+   * `EnsureRole.php` — membatasi hak akses rute berdasarkan peran pengguna (*Pemilik* vs *Pegawai*).
+3. **Audit Trail Data (`app/Models/StockMovement.php`)**
+   * Mencatat seluruh riwayat keluar-masuk pergerakan stok barang secara terpusat.
+4. **Logging & Caching Global (`config/logging.php` & `config/cache.php`)**
+   * Konfigurasi terpusat untuk pencatatan error/log sistem dan manajemen *cache* aplikasi.
+
+---
+
+## 5. Cara Menjalankan Proyek
+
+1. **Clone repository dan pindah ke branch `rpl`:**
+   ```bash
+   git clone [https://github.com/RedzwanLisanShidqi/tokobahankuejatijajar.git](https://github.com/RedzwanLisanShidqi/tokobahankuejatijajar.git)
+   cd tokobahankuejatijajar
+   git checkout rpl
