@@ -1,4 +1,5 @@
-﻿<?php
+﻿// AOP Activity Logging: mencatat aktivitas perubahan data user (branch rpl2)
+<?php
 
 namespace App\Http\Middleware;
 

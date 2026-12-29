@@ -1,4 +1,5 @@
-﻿<?php
+﻿// Registrasi global middleware AOP LogUserActivity pada grup web
+<?php
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
