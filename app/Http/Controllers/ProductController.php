@@ -44,12 +44,15 @@ class ProductController extends Controller
         }
 
         // Filter kondisi stok
-        if ($stockStatus = $request->input('stock_status')) {
-            if ($stockStatus === 'habis') {
+        $stockCondition = $request->input('stock_condition') ?: $request->input('stock_status');
+        if ($stockCondition) {
+            if ($stockCondition === 'habis') {
                 $query->where('stock', '<=', 0);
-            } elseif ($stockStatus === 'hampir_habis') {
+            } elseif (in_array($stockCondition, ['menipis', 'hampir_habis'], true)) {
                 $query->where('stock', '>', 0)->whereColumn('stock', '<=', 'min_stock');
-            } elseif ($stockStatus === 'tersedia') {
+            } elseif ($stockCondition === 'aman') {
+                $query->where('is_active', true)->whereColumn('stock', '>', 'min_stock');
+            } elseif ($stockCondition === 'tersedia') {
                 $query->whereColumn('stock', '>', 'min_stock');
             }
         }
